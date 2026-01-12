@@ -1,0 +1,83 @@
+.rsi-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.rsi-value {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.rsi-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rsi-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  overflow: visible;
+}
+
+.rsi-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #16c784 0%,
+    #16c784 30%,
+    #6b7280 30%,
+    #6b7280 70%,
+    #ea3943 70%,
+    #ea3943 100%
+  );
+  border-radius: 999px;
+}
+
+.rsi-indicator {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 3px solid #1a1f3a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: left 0.5s ease;
+  z-index: 10;
+}
+
+.rsi-zones {
+  display: flex;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+}
+
+.oversold-zone {
+  flex: 30;
+  text-align: left;
+}
+
+.neutral-zone {
+  flex: 40;
+  text-align: center;
+}
+
+.overbought-zone {
+  flex: 30;
+  text-align: right;
+}
