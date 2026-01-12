@@ -9,47 +9,45 @@ A React-based home page for a crypto exchange featuring three interactive market
 
 - **Fear & Greed Index**: Circular gauge showing market sentiment (0-100)
 - **Altcoin Season**: Horizontal slider showing Bitcoin vs Altcoin dominance
-- **Crypto RSI**: Average RSI indicator showing oversold/overbought conditions
-- Real-time data updates every 5 minutes
+- **Bitcoin Dominance**: Pie chart showing BTC, ETH, and Altcoin market share with global market stats
+- **KuCoin Hot Picks**: Live trending coins with top gainers from KuCoin exchange
+- Real-time data updates (2-5 minutes depending on metric)
 - Responsive design for mobile and desktop
 - Beautiful dark theme with smooth animations
+- 100% FREE APIs - No payment required!
 
 ## Setup Instructions
 
-### 1. Install Dependencies
+### Quick Start (Works Immediately - No API Key Needed!)
 
 ```bash
+# 1. Install dependencies
 npm install
-```
 
-### 2. Configure API Keys
-
-Copy the example environment file:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and add your CoinMarketCap API key:
-
-```
-VITE_CMC_API_KEY=your_coinmarketcap_api_key_here
-```
-
-To get a free CoinMarketCap API key:
-1. Visit https://coinmarketcap.com/api/
-2. Sign up for a free Basic plan
-3. Copy your API key to the `.env` file
-
-### 3. Run Development Server
-
-```bash
+# 2. Run development server
 npm run dev
 ```
 
 The app will be available at http://localhost:3000
 
-### 4. Build for Production
+**That's it!** The app works out of the box using 100% FREE APIs.
+
+### Optional: Add CoinGecko API Key for Better Reliability
+
+While the app works without any API keys, adding a free CoinGecko key improves reliability:
+
+```bash
+# 1. Copy the example environment file
+cp .env.example .env
+
+# 2. Get free CoinGecko API key (no credit card required)
+# Visit: https://www.coingecko.com/en/api
+
+# 3. Add your key to .env
+VITE_COINGECKO_API_KEY=your_key_here
+```
+
+### Build for Production
 
 ```bash
 npm run build
@@ -57,24 +55,37 @@ npm run build
 
 The production build will be in the `dist` folder.
 
-## API Sources
+## API Sources (100% FREE!)
 
 ### Fear & Greed Index
-- **API**: CoinMarketCap API
-- **Endpoint**: `GET https://pro-api.coinmarketcap.com/v3/fear-and-greed/historical`
-- **Documentation**: https://coinmarketcap.com/api/documentation/v1/
-- **Update Frequency**: Real-time
+- **API**: Alternative.me (FREE, no API key required!)
+- **Endpoint**: `GET https://api.alternative.me/fng/?limit=1`
+- **Documentation**: https://alternative.me/crypto/api/
+- **Update Frequency**: Daily
+- **Cost**: FREE ✅
 
 ### Altcoin Season Index
-- **API**: CoinGlass API
-- **Endpoint**: `GET https://open-api-v4.coinglass.com/api/index/altcoin-season`
-- **Documentation**: https://docs.coinglass.com/
-- **Update Frequency**: 5 minutes
+- **API**: Calculated using CoinGecko FREE API
+- **Method**: Compare top 50 coins vs Bitcoin over 90 days
+- **Documentation**: https://docs.coingecko.com/
+- **Update Frequency**: Real-time (cached for 5 min)
+- **Cost**: FREE ✅
 
-### Average Crypto RSI
-- **API**: Multiple options (TAAPI.IO, CoinGlass, Polygon.io)
-- **Current**: Using mock data (can be replaced with real API)
-- **Recommended**: TAAPI.IO (https://taapi.io/) for production use
+### Bitcoin Dominance
+- **API**: CoinGecko Global Data (FREE)
+- **Endpoint**: `GET https://api.coingecko.com/api/v3/global`
+- **Documentation**: https://docs.coingecko.com/
+- **Update Frequency**: Real-time (cached for 5 min)
+- **Cost**: FREE ✅
+
+### KuCoin Trending Coins
+- **API**: KuCoin Public API (FREE, no authentication!)
+- **Endpoint**: `GET https://api.kucoin.com/api/v1/market/allTickers`
+- **Documentation**: https://docs.kucoin.com/
+- **Update Frequency**: Real-time (cached for 2 min)
+- **Cost**: FREE ✅
+
+**See [FREE_APIS_GUIDE.md](FREE_APIS_GUIDE.md) for detailed information about all APIs used.**
 
 ## Project Structure
 
@@ -86,8 +97,10 @@ Home_Page/
 │   │   ├── FearGreedIndex.css
 │   │   ├── AltcoinSeasonMeter.jsx  # Altcoin season slider
 │   │   ├── AltcoinSeasonMeter.css
-│   │   ├── CryptoRSIMeter.jsx      # RSI meter
-│   │   └── CryptoRSIMeter.css
+│   │   ├── BitcoinDominance.jsx    # Bitcoin dominance pie chart
+│   │   ├── BitcoinDominance.css
+│   │   ├── KuCoinTrending.jsx      # KuCoin trending coins list
+│   │   └── KuCoinTrending.css
 │   ├── utils/
 │   │   └── api.js                   # API integration functions
 │   ├── App.jsx                      # Main app component
@@ -97,7 +110,9 @@ Home_Page/
 ├── index.html
 ├── vite.config.js
 ├── package.json
-└── README.md
+├── README.md
+├── FREE_APIS_GUIDE.md
+└── QUICK_START.md
 ```
 
 ## Customization
@@ -115,25 +130,23 @@ const interval = setInterval(fetchData, 5 * 60 * 1000); // Change 5 to desired m
 Each component has its own CSS file for easy customization:
 - `FearGreedIndex.css` - Fear & Greed gauge styles
 - `AltcoinSeasonMeter.css` - Altcoin season slider styles
-- `CryptoRSIMeter.css` - RSI meter styles
+- `BitcoinDominance.css` - Bitcoin dominance pie chart styles
+- `KuCoinTrending.css` - KuCoin trending list styles
 - `App.css` - Overall layout and container styles
 
-### Adding Real RSI Data
+### Using Different Rate Limit Settings
 
-To use real RSI data instead of mock data, sign up for TAAPI.IO and update `src/utils/api.js`:
+If you're hitting CoinGecko rate limits, adjust these values in `src/utils/api.js`:
 
 ```javascript
-export const getAverageCryptoRSI = async () => {
-  const response = await axios.get('https://api.taapi.io/rsi', {
-    params: {
-      secret: YOUR_TAAPI_API_KEY,
-      exchange: 'binance',
-      symbol: 'BTC/USDT',
-      interval: '1d'
-    }
-  });
-  return response.data;
-};
+// Reduce number of coins for RSI calculation (line 141)
+for (const coin of coinsResponse.data.slice(0, 3)) { // Changed from 5 to 3
+
+// Increase delay between requests (line 157)
+await new Promise(resolve => setTimeout(resolve, 500)); // Changed from 200ms to 500ms
+
+// Increase cache time in components (in each component file)
+const interval = setInterval(fetchData, 10 * 60 * 1000); // Changed from 5 to 10 minutes
 ```
 
 ## Integration Notes

@@ -1,6 +1,8 @@
 .app {
   min-height: 100vh;
   padding: 2rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .app-header {
@@ -15,15 +17,52 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.app-subtitle {
+  font-size: 1rem;
+  color: #9ca3af;
+  margin-top: 0.5rem;
 }
 
 .meters-container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
   padding: 1rem;
+  flex: 1;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  margin-top: 3rem;
+  border-top: 1px solid #2d3748;
+}
+
+.app-footer p {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.app-footer a {
+  color: #667eea;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.app-footer a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .meters-container {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
@@ -35,7 +74,7 @@
     font-size: 1.8rem;
   }
 
-  .meters-container {
-    grid-template-columns: 1fr;
+  .app-subtitle {
+    font-size: 0.875rem;
   }
 }

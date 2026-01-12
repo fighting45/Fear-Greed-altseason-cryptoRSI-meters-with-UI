@@ -1,0 +1,138 @@
+.trending-card {
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  .trending-card {
+    grid-column: span 1;
+  }
+}
+
+.update-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.trending-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.trending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.trending-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.trending-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(4px);
+}
+
+.coin-rank {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #6b7280;
+  min-width: 32px;
+  text-align: center;
+}
+
+.trending-item:nth-child(1) .coin-rank {
+  color: #fbbf24;
+}
+
+.trending-item:nth-child(2) .coin-rank {
+  color: #9ca3af;
+}
+
+.trending-item:nth-child(3) .coin-rank {
+  color: #d97706;
+}
+
+.coin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.coin-symbol {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.coin-price {
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+.coin-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.coin-change {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(22, 199, 132, 0.1);
+}
+
+.coin-change.positive {
+  color: #16c784;
+}
+
+.coin-change.negative {
+  color: #ea3943;
+  background: rgba(234, 57, 67, 0.1);
+}
+
+.coin-volume {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.trending-footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid #2d3748;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
